@@ -76,8 +76,6 @@ body.dark-mode {
  --text-dark: #ffffff;
  --text-light: #bdbdbd;
  --background-light: #1f2a38;
- /* --component-bg: #2c3e50; 
---component-border: #445464;  */
 --component-bg: #34495e; 
 --component-border: #445464;
 }
