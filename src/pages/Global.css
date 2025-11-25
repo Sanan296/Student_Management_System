@@ -36,8 +36,6 @@ body
 .page-content.fade-in {
   opacity: 1;
 }
-
-/* Common utility buttons — optional but handy */
 .btn-primary 
 {
   background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
