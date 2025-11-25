@@ -7,25 +7,17 @@ const Navbar =() =>{
   const [loggedIn, setLoggedIn] = useState(
     localStorage.getItem("loggedIn") === "true"
   );
-
   const navigate = useNavigate();
-  // --- START Changes for Dark Mode ---
  const [isDarkMode, setIsDarkMode] = useState(
   localStorage.getItem("theme") === "dark"
  );
  const handleThemeToggle = () => {
  const newMode = !isDarkMode;
   setIsDarkMode(newMode);
-  
-  // Save preference to localStorage
   localStorage.setItem("theme", newMode ? "dark" : "light"); 
-  // Apply the class to the body element
   document.body.classList.toggle("dark-mode", newMode);
  };
-
- // Combine/Update your existing useEffect
  useEffect(() => {
-  // Apply initial theme class on component mount
   if (isDarkMode) {
    document.body.classList.add("dark-mode");
   } else {
@@ -38,10 +30,7 @@ const Navbar =() =>{
 
  window.addEventListener("storage", handleStorageChange);
   return () => window.removeEventListener("storage", handleStorageChange);
- }, [isDarkMode]); // Dependency added for isDarkMode
-
- // --- END Changes for Dark Mode ---
-
+ }, [isDarkMode]); 
   const handleClick = () => setMobileMenuOpen(false);
 
   const handleLogout = () => {
@@ -107,8 +96,7 @@ const Navbar =() =>{
               About
             </NavLink>
           </li>
-          {/* Dark Mode Toggle Integration */}
-     <li className="theme-switch-wrapper">
+           <li className="theme-switch-wrapper">
       <label className="theme-switch" htmlFor="checkbox">
        <input 
         type="checkbox" 
@@ -117,9 +105,9 @@ const Navbar =() =>{
         onChange={handleThemeToggle} 
        />
         <div className="slider">
-                  <span className="icon sun">☀️</span> {/* Sun Icon */}
-                  <span className="icon moon">🌙</span> {/* Moon Icon */}
-              </div> {/* <-- UPDATED LINE */}
+                  <span className="icon sun">☀️</span> 
+                  <span className="icon moon">🌙</span> 
+              </div> 
       </label>
      </li>
          
